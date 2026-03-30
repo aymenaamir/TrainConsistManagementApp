@@ -1,34 +1,55 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+// 1. Define the Bogie class to store attributes
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Bogie: %-15s | Capacity: %d", name, capacity);
+    }
+}
 
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
-        // 1. Create a HashMap to store Bogie Name (String) and Capacity (Integer)
-        HashMap<String, Integer> bogieCapacityMap = new HashMap<>();
+        // 2. Create a List to store Bogie objects
+        List<Bogie> passengerBogies = new ArrayList<>();
 
-        // 2. Insert bogie-capacity mapping using the put() method
-        bogieCapacityMap.put("Sleeper", 72);
-        bogieCapacityMap.put("AC Chair Car", 56);
-        bogieCapacityMap.put("First Class", 24);
-        bogieCapacityMap.put("General", 90);
-        bogieCapacityMap.put("Luggage Van", 10); // Capacity in tons or units
+        // 3. Add passenger bogies to the list
+        passengerBogies.add(new Bogie("Sleeper", 72));
+        passengerBogies.add(new Bogie("AC Chair Car", 56));
+        passengerBogies.add(new Bogie("First Class", 24));
+        passengerBogies.add(new Bogie("General", 90));
+        passengerBogies.add(new Bogie("Executive Class", 42));
 
-        System.out.println("--- Train Bogie Capacity Mapping ---");
+        System.out.println("--- Unsorted Bogie List ---");
+        passengerBogies.forEach(System.out::println);
 
-        // 3. Iterate through the map using entrySet() to display details
-        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
-            String bogieName = entry.getKey();
-            Integer capacity = entry.getValue();
+        // 4. Sort bogies by capacity using Comparator (Ascending)
+        // For Descending order, use: Comparator.comparingInt(Bogie::getCapacity).reversed()
+        passengerBogies.sort(Comparator.comparingInt(Bogie::getCapacity));
 
-            System.out.println("Bogie Type: " + bogieName + " | Capacity: " + capacity);
+        System.out.println("\n--- Sorted Bogies (By Capacity - Low to High) ---");
+        for (Bogie b : passengerBogies) {
+            System.out.println(b);
         }
 
-        // 4. Fast Lookup Example
-        System.out.println("\nChecking capacity for 'Sleeper'...");
-        if (bogieCapacityMap.containsKey("Sleeper")) {
-            System.out.println("The capacity of a Sleeper bogie is: " + bogieCapacityMap.get("Sleeper"));
-        }
-
-        System.out.println("\nMapping complete. System ready for analytics.");
+        System.out.println("\nSorting complete. Optimal capacity planning enabled.");
     }
 }
